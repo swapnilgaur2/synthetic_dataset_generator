@@ -1,0 +1,114 @@
+# suppliers.yaml
+
+shipment_modes:
+  - Air Freight
+  - Sea Freight
+  - Road Transport
+  - Rail Freight
+  - Multimodal
+  - Express Courier
+  - LTL
+  - FTL
+  - Air Charter
+
+suppliers:
+  - Global Freight Solutions
+  - Vertex Manufacturing
+  - Apex Logistics
+  - Nova Industrial Supply
+  - Meridian Cargo Services
+  - Titan Supply Chain Co
+  - Orion Distribution Partners
+  - Summit Freight Group
+  - Atlas Manufacturing Ltd
+  - Zenith Logistics Systems
+  - Horizon Supply Solutions
+  - Pioneer Cargo Networks
+  - Sterling Transport Group
+  - Vanguard Industrial
+  - Eclipse Freight Services
+  - Paramount Supply Chain
+  - Pinnacle Logistics Ltd
+  - Cascade Distribution
+  - Nexus Manufacturing Co
+  - Cobalt Supply Partners
+  - Prism Freight Solutions
+  - Quantum Industrial Supply
+  - Delta Cargo Systems
+  - Sigma Distribution Group
+  - Omega Freight Partners
+  - Crest Manufacturing
+  - Lighthouse Logistics
+  - Anchor Supply Chain
+  - Mariner Cargo Services
+  - Tempest Transport
+  - Granite Industrial Co
+  - Falcon Freight Systems
+  - Condor Distribution
+  - Pelican Supply Chain
+  - Harbor Logistics Group
+  - Pacific Rim Supply
+  - BlueStar Freight Solutions
+  - RedLine Manufacturing
+  - GreenPath Logistics
+  - IronBridge Supply Co
+  - SilverStream Cargo
+  - GoldMine Industrial
+  - CopperChain Logistics
+  - BronzeAge Manufacturing
+  - DiamondEdge Supply
+  - SapphireRoute Freight
+  - EmeraldTech Logistics
+  - RubyStream Distribution
+  - AmberPath Supply
+  - OpalBridge Cargo
+  - JadeRoute Manufacturing
+  - CrystalClear Logistics
+  - TopazFreight Co
+  - GarnetSupply Group
+  - OnixCargo Partners
+  - SpinelDistribution Ltd
+  - TanzaniteTrade Solutions
+  - CorundumFreight Services
+  - ZirconSupply Chain
+  - SerpentineLogistics
+  - MalachiteManufacturing
+  - TurquoiseTransport Group
+  - MoonstoneMerchandise
+  - OpalStar Distribution
+  - SunstoneFreight Systems
+  - FlintRockCargo
+  - ObsidianSupply
+  - BasaltBridge Manufacturing
+  - GraniteCore Logistics
+  - MarbleRoute Transport
+  - QuartzStream Distribution
+  - ShalePath Supply Chain
+  - LimestoneLogistics Ltd
+  - SandstoneShipping Co
+  - IronOreTrade Co
+  - CopperOre Distribution
+  - ZincPath Cargo
+  - NickelRoute Solutions
+  - ManganeseMine Logistics
+  - ChromiteChain Manufacturing
+  - MagnetiteMerchandise
+  - HematiteHub Freight
+  - LimoniteLogistics
+  - SideriteSystems Supply
+  - PyritePath Distribution
+  - ChalcopyriteCargo
+  - GalenaGroup Logistics
+  - SphaleriteSolutions
+  - CobaltiteCore Distribution
+  - PentlanditePartners Freight
+  - NorthStar Supply Group
+  - BlueMountain Freight
+  - Ironclad Distribution
+  - Clearwater Logistics
+  - Redwood Supply Partners
+  - Canyon Cargo Systems
+  - Stonewall Manufacturing
+  - Bridgepoint Freight
+  - Crossroads Supply Chain
+  - Westgate Industrial

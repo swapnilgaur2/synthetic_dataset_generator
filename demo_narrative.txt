@@ -1,0 +1,34 @@
+config/                    "The vocabulary — what entities exist"
+  categories.yaml             17 incident types + their policy mappings
+  distributions.yaml          All probabilities: severity %, noise rates, ambiguity rate
+  warehouses.yaml             61 warehouses across 9 countries
+  suppliers.yaml               100 supplier names + shipment modes
+  policies.yaml                100 corporate policy references
+
+data/                       "The sentences — what text exists"
+  descriptions/                What happened (17 categories × ~30-40 variants each)
+  root_causes/                 Why it happened
+  resolutions/                 How it was fixed
+  corrective_actions/          What prevents recurrence
+
+generator/                  "The engine — how rows get built"
+  config_loader.py             Reads all YAML once, hands back one clean object
+  sampler.py                   Every random/weighted choice happens here
+  date_engine.py                Generates valid created→resolved date pairs
+  row_builder.py                Assembles one complete incident record
+  noise_injector.py             Adds realistic typos/abbreviations/truncation
+  validator.py                  QC checks the finished dataset for problems
+
+exporters/                 "The output formats"
+  csv_exporter.py               Human-readable, Excel-safe (UTF-8 with BOM)
+  xlsx_exporter.py               Formatted spreadsheet, frozen header
+  jsonl_exporter.py              RAG/vector-DB-ready, {id, text, metadata} per line
+
+app/streamlit_app.py        "The control panel" — sliders for row count, noise
+                            intensity, seed; tabs for charts, filtering, row
+                            inspection, noise comparison; one-click downloads
+
+main.py                     The orchestrator — wires everything together, CLI-callable
+cli.py                      Typer wrapper — run from terminal with flags
+preflight_check.py          Pre-run health check: do all modules wire together?
+bug_checker.py              Post-run data quality check: encoding, placeholders, consistency

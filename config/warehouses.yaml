@@ -1,0 +1,65 @@
+# warehouses.yaml
+# Each entry: warehouse name → country, region
+
+warehouses:
+  Mumbai Distribution Center: {country: India, region: South Asia}
+  Chennai Fulfillment Hub: {country: India, region: South Asia}
+  Delhi NCR Logistics Park: {country: India, region: South Asia}
+  Pune Regional Warehouse: {country: India, region: South Asia}
+  Bangalore Tech Corridor DC: {country: India, region: South Asia}
+  Kolkata Port Distribution Center: {country: India, region: South Asia}
+  Hyderabad Smart Warehouse: {country: India, region: South Asia}
+  Ahmedabad Freight Hub: {country: India, region: South Asia}
+  Surat Textile Logistics Center: {country: India, region: South Asia}
+  Kochi Marine Distribution Hub: {country: India, region: South Asia}
+  Jaipur Regional Depot: {country: India, region: South Asia}
+  Nagpur Central Hub: {country: India, region: South Asia}
+  Lucknow North India Fulfillment: {country: India, region: South Asia}
+  Coimbatore Manufacturing Logistics: {country: India, region: South Asia}
+  Vizag Port Warehouse: {country: India, region: South Asia}
+  Bhopal Central Distribution: {country: India, region: South Asia}
+  Chandigarh Regional DC: {country: India, region: South Asia}
+  Singapore Regional Hub: {country: Singapore, region: Southeast Asia}
+  Singapore Changi Logistics Center: {country: Singapore, region: Southeast Asia}
+  Singapore Port Clearance Hub: {country: Singapore, region: Southeast Asia}
+  Shanghai Operations Center: {country: China, region: East Asia}
+  Beijing Distribution Park: {country: China, region: East Asia}
+  Guangzhou Southern Hub: {country: China, region: East Asia}
+  Shenzhen Tech Logistics Center: {country: China, region: East Asia}
+  Chengdu Western China Hub: {country: China, region: East Asia}
+  Tokyo Metropolitan DC: {country: Japan, region: East Asia}
+  Osaka Regional Fulfillment: {country: Japan, region: East Asia}
+  Yokohama Port Hub: {country: Japan, region: East Asia}
+  Rotterdam Logistics Center: {country: Netherlands, region: Western Europe}
+  Amsterdam Distribution Hub: {country: Netherlands, region: Western Europe}
+  Hamburg Port Warehouse: {country: Germany, region: Western Europe}
+  Frankfurt Central DC: {country: Germany, region: Western Europe}
+  Berlin Regional Hub: {country: Germany, region: Western Europe}
+  Munich Southern Germany Hub: {country: Germany, region: Western Europe}
+  Paris Ile-de-France DC: {country: France, region: Western Europe}
+  Lyon Secondary Hub: {country: France, region: Western Europe}
+  Madrid Iberian Logistics Center: {country: Spain, region: Western Europe}
+  Milan Northern Italy Fulfillment: {country: Italy, region: Western Europe}
+  Warsaw Eastern Europe Hub: {country: Poland, region: Eastern Europe}
+  Dubai Distribution Hub: {country: United Arab Emirates, region: Middle East}
+  Abu Dhabi Logistics Center: {country: United Arab Emirates, region: Middle East}
+  Sharjah Freight Hub: {country: United Arab Emirates, region: Middle East}
+  Jeddah Port Distribution: {country: Saudi Arabia, region: Middle East}
+  Riyadh Central Hub: {country: Saudi Arabia, region: Middle East}
+  London Heathrow Cargo Hub: {country: United Kingdom, region: United Kingdom}
+  Manchester Northern England DC: {country: United Kingdom, region: United Kingdom}
+  Birmingham Midlands Hub: {country: United Kingdom, region: United Kingdom}
+  New York JFK Fulfillment Center: {country: United States, region: North America}
+  Los Angeles West Coast Hub: {country: United States, region: North America}
+  Chicago Midwest Distribution Center: {country: United States, region: North America}
+  Dallas-Fort Worth Logistics Park: {country: United States, region: North America}
+  Houston Gulf Coast Hub: {country: United States, region: North America}
+  Seattle Pacific Northwest DC: {country: United States, region: North America}
+  Toronto Canada East Hub: {country: Canada, region: North America}
+  Vancouver West Coast Canada: {country: Canada, region: North America}
+  Sydney Australia Pacific Hub: {country: Australia, region: Australia Pacific}
+  Melbourne Southern Australia DC: {country: Australia, region: Australia Pacific}
+  Johannesburg Sub-Saharan Hub: {country: South Africa, region: Africa}
+  Nairobi East Africa Logistics: {country: Kenya, region: Africa}
+  Sao Paulo Brazil Regional Hub: {country: Brazil, region: Latin America}
+  Mexico City LATAM Distribution: {country: Mexico, region: Latin America}

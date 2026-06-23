@@ -1,0 +1,65 @@
+# distributions.yaml
+# ─────────────────────────────────────────────────────────────────────
+# All probability distributions and numeric parameters live here.
+# Change these without touching any Python code.
+# ─────────────────────────────────────────────────────────────────────
+
+# What fraction of total rows should be ambiguous (intentionally incomplete)
+ambiguity_rate: 0.05
+
+# Severity label probabilities (must sum to 1.0)
+severity:
+  Low: 0.30
+  Medium: 0.40
+  High: 0.20
+  Critical: 0.10
+
+# Resolution effectiveness probabilities (must sum to 1.0)
+resolution_effectiveness:
+  High: 0.35
+  Medium: 0.30
+  Low: 0.15
+  Pending Verification: 0.10
+  Partially Effective: 0.07
+  Under Review: 0.03
+
+# How many days to resolve per severity level (inclusive range)
+resolution_days:
+  Low: [1, 5]
+  Medium: [3, 14]
+  High: [7, 30]
+  Critical: [1, 10]
+
+# Date range for incident creation
+date_range:
+  start: "2023-01-01"
+  end: "2026-12-31"
+
+# Incident category weights (must sum to 1.0)
+category_weights:
+  Customs Issue: 0.10
+  Shipment Delay: 0.12
+  Inventory Shortage: 0.08
+  Damaged Goods: 0.07
+  Transportation Failure: 0.06
+  Documentation Error: 0.06
+  Warehouse Issue: 0.07
+  Supplier Delay: 0.08
+  Forecasting Error: 0.05
+  Quality Issue: 0.06
+  Compliance Issue: 0.05
+  Packaging Issue: 0.04
+  Route Disruption: 0.04
+  Delivery Failure: 0.06
+  Procurement Issue: 0.04
+  Demand Spike: 0.05
+  System Outage: 0.03
+
+# Noise injection settings
+noise:
+  # Probability of applying a typo to any given word
+  typo_rate: 0.02
+  # Probability of replacing a phrase with its abbreviation
+  abbreviation_rate: 0.15
+  # Probability of truncating a sentence (simulate incomplete records)
+  truncation_rate: 0.03

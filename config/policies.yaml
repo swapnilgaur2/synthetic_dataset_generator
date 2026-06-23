@@ -1,0 +1,104 @@
+# policies.yaml
+# Full policy registry. Keys are policy IDs referenced in categories.yaml.
+
+policies:
+  POL-001: Customs Escalation Policy
+  POL-002: Inventory Reconciliation Policy
+  POL-003: Damaged Goods Handling Policy
+  POL-004: Transportation Recovery Policy
+  POL-005: Supplier Performance Management Policy
+  POL-006: Warehouse Safety Policy
+  POL-007: Quality Inspection Policy
+  POL-008: Demand Forecasting Policy
+  POL-009: Packaging Standards Policy
+  POL-010: Route Optimization Policy
+  POL-011: Procurement Governance Policy
+  POL-012: System Downtime Response Policy
+  POL-013: Delivery Failure Resolution Policy
+  POL-014: Compliance and Regulatory Policy
+  POL-015: Shipment Delay Management Policy
+  POL-016: Carrier Selection and Management Policy
+  POL-017: Cold Chain Handling Policy
+  POL-018: Hazardous Materials Transport Policy
+  POL-019: Returns and Reverse Logistics Policy
+  POL-020: Data Integrity and Reporting Policy
+  POL-021: Emergency Procurement Policy
+  POL-022: Cross-Border Trade Compliance Policy
+  POL-023: Freight Audit and Payment Policy
+  POL-024: Supplier Onboarding Policy
+  POL-025: Risk Assessment and Mitigation Policy
+  POL-026: Business Continuity Policy
+  POL-027: Demand Sensing Policy
+  POL-028: Warehouse Management System Policy
+  POL-029: Last Mile Delivery Policy
+  POL-030: Carbon Footprint and Sustainability Policy
+  POL-031: Trade Finance Policy
+  POL-032: Carrier Contract Management Policy
+  POL-033: Perishable Goods Handling Policy
+  POL-034: Import/Export Documentation Policy
+  POL-035: Freight Insurance Policy
+  POL-036: Port Congestion Management Policy
+  POL-037: Air Freight Priority Policy
+  POL-038: Rail Freight Operations Policy
+  POL-039: Multi-Modal Transport Policy
+  POL-040: Inventory Safety Stock Policy
+  POL-041: Cycle Count and Audit Policy
+  POL-042: Vendor Managed Inventory Policy
+  POL-043: Cross-Docking Operations Policy
+  POL-044: Pallet Standards and Management Policy
+  POL-045: Labeling and Barcoding Policy
+  POL-046: Warehouse Capacity Management Policy
+  POL-047: Order Fulfillment SLA Policy
+  POL-048: Returns Processing Policy
+  POL-049: Freight Claims Management Policy
+  POL-050: Carrier Performance Monitoring Policy
+  POL-051: Temperature Controlled Storage Policy
+  POL-052: Inventory Write-Off Policy
+  POL-053: Safety and PPE Compliance Policy
+  POL-054: ERP Integration Policy
+  POL-055: EDI Communication Policy
+  POL-056: Customs Broker Management Policy
+  POL-057: Tariff Classification Policy
+  POL-058: Duty Drawback Policy
+  POL-059: Free Trade Zone Operations Policy
+  POL-060: Country of Origin Certification Policy
+  POL-061: Anti-Dumping Compliance Policy
+  POL-062: Import License Management Policy
+  POL-063: Export Control Compliance Policy
+  POL-064: Sanctions Screening Policy
+  POL-065: Restricted Parties Screening Policy
+  POL-066: AEO Certification Policy
+  POL-067: C-TPAT Compliance Policy
+  POL-068: GDPR Data Handling Policy
+  POL-069: Third Party Logistics Policy
+  POL-070: Freight Broker Management Policy
+  POL-071: Supplier Auditing Policy
+  POL-072: Corrective Action and CAPA Policy
+  POL-073: Root Cause Analysis Policy
+  POL-074: Escalation Management Policy
+  POL-075: Customer Communication Policy
+  POL-076: Internal Audit Policy
+  POL-077: Continuous Improvement Policy
+  POL-078: Performance Benchmarking Policy
+  POL-079: KPI Monitoring Policy
+  POL-080: Exception Reporting Policy
+  POL-081: Digital Freight Platform Policy
+  POL-082: Track and Trace Technology Policy
+  POL-083: Robotics and Automation Policy
+  POL-084: AI and ML in Supply Chain Policy
+  POL-085: Cybersecurity for Logistics Systems Policy
+  POL-086: API Integration Standards Policy
+  POL-087: WMS-TMS Integration Policy
+  POL-088: Control Tower Operations Policy
+  POL-089: Predictive Analytics Policy
+  POL-090: Demand Variability Management Policy
+  POL-091: Seasonal Surge Planning Policy
+  POL-092: New Product Launch Logistics Policy
+  POL-093: Promotional Event Logistics Policy
+  POL-094: Peak Season Readiness Policy
+  POL-095: Supplier Capacity Planning Policy
+  POL-096: Manufacturing Lead Time Management Policy
+  POL-097: Purchase Order Management Policy
+  POL-098: Goods Receipt Process Policy
+  POL-099: Invoice Reconciliation Policy
+  POL-100: Closeout and Surplus Inventory Policy

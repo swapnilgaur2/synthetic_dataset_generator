@@ -1,0 +1,55 @@
+# categories.yaml
+# Each category maps to a list of relevant policy IDs.
+# Policy IDs are defined in policies.yaml.
+
+categories:
+  Customs Issue:
+    policies: [POL-001, POL-022, POL-034, POL-056, POL-057, POL-060, POL-062, POL-063, POL-064, POL-065]
+
+  Shipment Delay:
+    policies: [POL-015, POL-016, POL-036, POL-074]
+
+  Inventory Shortage:
+    policies: [POL-002, POL-040, POL-041, POL-042, POL-046, POL-052, POL-100]
+
+  Damaged Goods:
+    policies: [POL-003, POL-007, POL-009, POL-035, POL-049, POL-072]
+
+  Transportation Failure:
+    policies: [POL-004, POL-016, POL-032, POL-036, POL-050, POL-074]
+
+  Documentation Error:
+    policies: [POL-034, POL-020, POL-055]
+
+  Warehouse Issue:
+    policies: [POL-006, POL-028, POL-043, POL-044, POL-045, POL-046, POL-053]
+
+  Supplier Delay:
+    policies: [POL-005, POL-024, POL-071, POL-095, POL-096, POL-097]
+
+  Forecasting Error:
+    policies: [POL-008, POL-027, POL-090, POL-091, POL-093, POL-094]
+
+  Quality Issue:
+    policies: [POL-007, POL-071, POL-072, POL-073]
+
+  Compliance Issue:
+    policies: [POL-014, POL-061, POL-063, POL-064, POL-065, POL-066, POL-067]
+
+  Packaging Issue:
+    policies: [POL-009, POL-003, POL-044]
+
+  Route Disruption:
+    policies: [POL-010, POL-026, POL-036, POL-039]
+
+  Delivery Failure:
+    policies: [POL-013, POL-029, POL-047, POL-075]
+
+  Procurement Issue:
+    policies: [POL-011, POL-021, POL-097, POL-099]
+
+  Demand Spike:
+    policies: [POL-008, POL-027, POL-090, POL-091, POL-093, POL-094]
+
+  System Outage:
+    policies: [POL-012, POL-054, POL-055, POL-081, POL-085, POL-086, POL-087]

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "supply-chain-generator"
+version = "1.0.0"
+description = "Synthetic supply chain incident dataset generator optimised for NLP, RAG, and vector search"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+    "rich>=13.0",
+    "streamlit>=1.35",
+    "numpy>=1.26",
+]
+
+[project.scripts]
+scgen = "cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["generator*", "exporters*", "app*"]
