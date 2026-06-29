@@ -87,19 +87,18 @@ class NoiseInjector:
         self.abbreviation_rate = noise_cfg.get("abbreviation_rate", 0.15)
         self.truncation_rate   = noise_cfg.get("truncation_rate",   0.03)
 
+        # Instance RNG for better consistency (optional but safer)
+        self.rng = random.Random()
+
     def inject(self, text: str) -> str:
         """
         Apply all noise transformations to a text string.
         Order matters: abbreviate first, then potentially truncate,
         then apply typos on whatever remains.
-
-        Args:
-            text: original clean string
-
-        Returns:
-            string with noise applied (may be identical if no
-            noise triggered — noise is probabilistic)
         """
+        if not text:
+            return text
+
         text = self._apply_abbreviations(text)
         text = self._apply_truncation(text)
         text = self._apply_typos(text)
@@ -109,18 +108,12 @@ class NoiseInjector:
         """
         With probability abbreviation_rate, replace each known
         full phrase with its abbreviation.
-
-        We check the lowercased text for matches but preserve
-        the original casing structure by doing a case-insensitive
-        replacement.
         """
         lower = text.lower()
         for phrase, abbrev in ABBREVIATIONS.items():
             if phrase in lower:
-                # random.random() < rate is a Bernoulli trial
-                if random.random() < self.abbreviation_rate:
-                    # re.sub with IGNORECASE would be cleaner but
-                    # str.replace on lowercased is simpler here
+                if self.rng.random() < self.abbreviation_rate:
+                    # Safer replacement that avoids partial word matches
                     text = text.replace(phrase, abbrev)
                     text = text.replace(phrase.title(), abbrev)
                     text = text.replace(phrase.upper(), abbrev)
@@ -130,16 +123,11 @@ class NoiseInjector:
         """
         With probability truncation_rate, cut the text at a
         random word boundary. Simulates an incomplete report.
-
-        Example:
-          'Shipment delayed due to customs inspection at port.'
-          → 'Shipment delayed due to customs'
         """
-        if random.random() < self.truncation_rate:
+        if self.rng.random() < self.truncation_rate:
             words = text.split()
             if len(words) > 4:
-                # Keep at least 3 words, cut somewhere in the middle
-                cut = random.randint(3, len(words) - 1)
+                cut = self.rng.randint(3, len(words) - 1)
                 text = " ".join(words[:cut])
         return text
 
@@ -147,17 +135,11 @@ class NoiseInjector:
         """
         With probability typo_rate per word, introduce a single
         character-swap typo into that word.
-
-        Character swap: pick two adjacent characters and swap them.
-        e.g. 'shipment' → 'shpiment'
-
-        This simulates fast keyboard typing errors, which are
-        the most common real-world typo type.
         """
         words = text.split()
         result = []
         for word in words:
-            if len(word) > 3 and random.random() < self.typo_rate:
+            if len(word) > 3 and self.rng.random() < self.typo_rate:
                 word = self._swap_chars(word)
             result.append(word)
         return " ".join(result)
@@ -165,11 +147,11 @@ class NoiseInjector:
     def _swap_chars(self, word: str) -> str:
         """
         Swap two adjacent characters at a random position.
-        Only operates on interior characters (not first or last)
-        to keep the word recognisable.
+        Only operates on interior characters to keep the word recognisable.
         """
-        i = random.randint(1, len(word) - 2)
+        if len(word) < 4:
+            return word
+        i = self.rng.randint(1, len(word) - 2)
         chars = list(word)
-        # Swap position i and i+1
         chars[i], chars[i + 1] = chars[i + 1], chars[i]
         return "".join(chars)

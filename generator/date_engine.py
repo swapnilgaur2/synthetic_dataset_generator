@@ -40,90 +40,63 @@ Key concept — (end - start).days:
 ─────────────────────────────────────────────────────────────────────
 """
 
+"""
+generator/date_engine.py
+─────────────────────────────────────────────────────────────────────
+Date Engine — Constrained Realistic Date Generation
+─────────────────────────────────────────────────────────────────────
+Every incident gets a created_date and resolved_date that respect
+business rules (resolution time depends on severity, no future dates).
+"""
+
 import random
 from datetime import date, timedelta
+from typing import Tuple
+
 from generator.config_loader import AppConfig
 
 
 class DateEngine:
     """
-    Generates created_date and resolved_date pairs for incidents.
-    Respects configured date range and severity-based resolution times.
+    Generates valid date pairs for incidents.
     """
 
     def __init__(self, cfg: AppConfig):
         self.cfg = cfg
 
-        # Parse start and end dates from config once at init.
-        # strptime = "string parse time" — parses a date string
-        # into a date object using a format string.
-        # %Y = 4-digit year, %m = 2-digit month, %d = 2-digit day
         dr = cfg.distributions.get("date_range", {})
-        self.start_date = date.fromisoformat(dr.get("start", "2020-01-01"))
-        self.end_date   = date.fromisoformat(dr.get("end",   "2026-12-31"))
+        self.start_date = date.fromisoformat(dr.get("start", "2023-01-01"))
+        self.end_date = date.fromisoformat(dr.get("end", "2026-12-31"))
 
-        # Total days in the range — computed once, reused 20,000x
         self.total_days = (self.end_date - self.start_date).days
-
-        # Resolution day ranges per severity, from config
-        self.resolution_days = cfg.distributions.get("resolution_days", {})
+        self.resolution_days = cfg.distributions.get("resolution_days", {
+            "Low": [5, 30],
+            "Medium": [3, 15],
+            "High": [1, 8],
+            "Critical": [1, 3]
+        })
 
     def pick_created_date(self) -> date:
-        """
-        Pick a uniformly random date within the configured range.
-
-        Uniform = every day in the range has equal probability.
-        This gives a realistic spread of incidents across 4 years.
-        """
-        offset = random.randint(0, self.total_days)
+        """Pick random date in configured range."""
+        offset = random.randint(0, max(0, self.total_days))
         return self.start_date + timedelta(days=offset)
 
     def pick_resolved_date(self, created: date, severity: str) -> date:
-        """
-        Pick a resolved_date that is:
-          - At least created_date (can resolve same day for Low/Critical)
-          - At most end_date (no dates outside our dataset range)
-          - Within a realistic resolution window for the severity level
-
-        Args:
-            created:  the incident's created_date
-            severity: 'Low' | 'Medium' | 'High' | 'Critical'
-
-        Returns:
-            A date object representing when the incident was resolved.
-        """
-        # Get the [min_days, max_days] range for this severity
-        # Fallback to [1, 7] if severity somehow not in config
+        """Resolve date respecting severity window and end date."""
         day_range = self.resolution_days.get(severity, [1, 7])
-        min_days, max_days = day_range[0], day_range[1]
+        offset = random.randint(day_range[0], day_range[1])
+        candidate = created + timedelta(days=offset)
+        return min(candidate, self.end_date)
 
-        resolution_offset = random.randint(min_days, max_days)
-        resolved = created + timedelta(days=resolution_offset)
-
-        # Hard cap: resolved_date cannot exceed dataset end date.
-        # min() on date objects works because Python compares dates
-        # chronologically when you use comparison operators.
-        return min(resolved, self.end_date)
-
-    def format_date(self, d: date) -> str:
-        """
-        Format a date object as 'YYYY-MM-DD' string.
-        ISO 8601 format — universally parseable by pandas, Excel,
-        databases, and every downstream tool.
-        """
-        return d.isoformat()  # equivalent to d.strftime("%Y-%m-%d")
-
-    def pick_date_pair(self, severity: str) -> tuple[str, str]:
-        """
-        Convenience method: pick both dates and return as
-        formatted strings in one call.
-
-        Returns:
-            (created_date_str, resolved_date_str)
-
-        This is the method row_builder.py will actually call —
-        it doesn't need to know the internals of date generation.
-        """
-        created  = self.pick_created_date()
+    def pick_date_pair(self, severity: str) -> Tuple[str, str]:
+        """Main method used by RowBuilder."""
+        created = self.pick_created_date()
         resolved = self.pick_resolved_date(created, severity)
-        return self.format_date(created), self.format_date(resolved)
+        return created.isoformat(), resolved.isoformat()
+
+
+if __name__ == "__main__":
+    from generator.config_loader import load_config
+    cfg = load_config()
+    de = DateEngine(cfg)
+    print(de.pick_date_pair("High"))

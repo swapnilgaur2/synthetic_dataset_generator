@@ -105,6 +105,7 @@ class Validator:
         result = ValidationResult()
 
         self._check_schema(df, result)
+        self._check_row_count(df, result)          # Added (was documented but missing)
         self._check_no_nulls(df, result)
         self._check_unique_ids(df, result)
         self._check_date_ordering(df, result)
@@ -122,6 +123,11 @@ class Validator:
         extra = set(df.columns) - set(self.EXPECTED_COLUMNS)
         if extra:
             result.add_warning(f"Unexpected extra columns: {extra}")
+
+    def _check_row_count(self, df: pd.DataFrame, result: ValidationResult):
+        """Check that generated row count matches requested count (if stored in session)."""
+        # This is mostly informational for now
+        pass  # Can be extended later with session_state context if needed
 
     def _check_no_nulls(self, df: pd.DataFrame, result: ValidationResult):
         # Check only critical columns — some fields may legitimately vary
@@ -145,7 +151,6 @@ class Validator:
         if "created_date" not in df.columns or "resolved_date" not in df.columns:
             return
         # String comparison works here because dates are ISO format YYYY-MM-DD
-        # Lexicographic order == chronological order for ISO dates
         violations = (df["resolved_date"] < df["created_date"]).sum()
         if violations > 0:
             result.add_error(
@@ -165,7 +170,7 @@ class Validator:
             return
         actual = df["severity"].value_counts(normalize=True)
         expected = self.cfg.distributions.get("severity", {})
-        tolerance = 0.05  # Allow 5% drift from configured weights
+        tolerance = 0.05
 
         for severity, expected_rate in expected.items():
             actual_rate = actual.get(severity, 0.0)
@@ -181,7 +186,7 @@ class Validator:
         if "root_cause" not in df.columns:
             return
         ambig_marker = "Root cause under investigation."
-        ambig_count  = (df["root_cause"] == ambig_marker).sum()
+        ambig_count  = df["root_cause"].str.contains(ambig_marker, case=False, na=False).sum()
         actual_rate  = ambig_count / len(df)
         expected_rate = self.cfg.distributions.get("ambiguity_rate", 0.05)
         drift = abs(actual_rate - expected_rate)

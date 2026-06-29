@@ -82,7 +82,6 @@ class RowBuilder:
             dict with all 16 columns populated
         """
         # Incident ID: zero-padded 7-digit number
-        # zfill(7) pads with leading zeros: 1 → '000001'
         incident_id = f"INC-{str(index + 1).zfill(7)}"
 
         # Decide category first — everything else depends on it
@@ -95,8 +94,8 @@ class RowBuilder:
         ambiguous = self.sampler.is_ambiguous()
 
         if ambiguous:
-            import random
-            description      = random.choice(_AMBIGUOUS_DESCRIPTION)
+            # Use sampler's RNG for consistency and reproducibility
+            description      = self.sampler.rng.choice(_AMBIGUOUS_DESCRIPTION)
             root_cause       = _AMBIGUOUS_ROOT_CAUSE
             resolution       = _AMBIGUOUS_RESOLUTION
             corrective       = _AMBIGUOUS_CORRECTIVE
